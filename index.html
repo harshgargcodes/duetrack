@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DueTrack - Offline Payment Ledger</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+            
+            <div class="currency-selector">
+                    <label for="currency">Currency:</label>
+                    <select id="currency" onchange="changeCurrency(this.value)">
+                            <option value="$">USD ($)</option>
+                            <option value="£">GBP (£)</option>
+                            <option value="€">EUR (€)</option>
+                            <option value="₹">INR (₹)</option>
+                            <option value="¥">JPY (¥)</option>
+                    </select>
+            </div>
+                <header>
+                    <h1 class="brand">Due<span>Track</span></h1>
+                    <p class="subtitle">Secure Offline Payment Ledger</p>
+                    </header>
+            <div class="app">
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Clients</span>
+                        <span id="total-clients" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Total Owed</span>
+                        <span id="total-balance" class="stat-value">$0.00</span>
+                    </div>
+            </div>
+            
+            <form id="client-form">
+                <label for="clientName">Client Name:</label>
+                <input id="clientName" name="client_name" type="text" required placeholder="e.g., John Doe">
+                <label for="clientEmail">Client Email:</label>
+                <input id="clientEmail" name="client_email" type="email" placeholder="example@email.com">
+                <label for="clientBalance">Client Balance:</label>
+                <input id="clientBalance" name="client_balance" type="number" required placeholder="Enter amount owed">
+                <button type="submit">Save Client</button>
+            </form>
+            <button id ="export-btn"><span>📥</span> Export to CSV (Excel)</button>
+            <p id="empty-state">No clients yet. Add your first client to start tracking payments.</p>
+            <ul id="client-list"></ul>
+        </div>
+        <p id="footer">🔒 <strong>Privacy First:</strong> Your data is stored locally on this device and is never sent to a server.</p>
+        <script src="script.js"></script>
+    </body>
+</html>
